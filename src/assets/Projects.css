@@ -1,0 +1,182 @@
+/* ============================= */
+/* BASE */
+/* ============================= */
+
+.projects-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 120px 80px;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.projects-inner {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ---------- LEFT TEXT ---------- */
+.projects-text {
+  max-width: 420px;
+}
+
+.projects-subtext {
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- RIGHT CARDS ---------- */
+.projects-cards {
+  position: relative;
+  width: 100%;
+  height: 380px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* GitHub icon */
+.project-item {
+  color: white;
+  margin-right: 10px;
+}
+
+.project-item > * {
+  pointer-events: none;
+}
+
+/* ============================= */
+/* TABLET */
+/* ============================= */
+@media (max-width: 900px) {
+  .projects-section {
+    padding: 96px 24px;
+  }
+
+  .projects-inner {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .projects-text {
+    max-width: 520px;
+  }
+
+  .projects-cards {
+    height: 320px;
+  }
+}
+
+/* ============================= */
+/* 📱 PHONE — CORRECT FIX */
+/* ============================= */
+@media (max-width: 480px) {
+  .projects-section {
+    padding: 80px 16px 120px;
+  }
+
+  .projects-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  /* Heading stays on top naturally */
+  .projects-text {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Center + reduce cards */
+  .projects-cards {
+    width: 100%;
+    height: 300px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card-swap-container {
+    transform: scale(0.72);
+    transform-origin: center center;
+  }
+}
+
+/* ============================= */
+/* FROST HEADING */
+/* ============================= */
+.frost-heading {
+  position: relative;
+  display: inline-block;
+  text-align: center;
+
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 36px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.9)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow:
+    0 0 20px rgba(255, 255, 255, 0.12),
+    0 0 40px rgba(255, 255, 255, 0.08);
+
+  opacity: 0;
+  transform: translateY(18px);
+  animation: frostHeadingFade 0.9s ease-out forwards;
+}
+
+.frost-heading::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  right: 0;
+  margin: auto;
+
+  width: min(72px, 35%);
+  height: 2px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.85),
+    transparent
+  );
+
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: frostUnderlineReveal 0.4s ease-out forwards;
+  animation-delay: 0.4s;
+}
+
+@keyframes frostHeadingFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes frostUnderlineReveal {
+  to {
+    transform: scaleX(1);
+  }
+}

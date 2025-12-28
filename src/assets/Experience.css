@@ -1,0 +1,321 @@
+/* ================================================= */
+/* EXPERIENCE SECTION */
+/* ================================================= */
+
+.experience-section {
+  width: 100%;
+  padding: 140px 24px;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.experience-inner {
+  width: 100%;
+  max-width: 900px;
+  position: relative;
+}
+
+/* ================================================= */
+/* HEADING */
+/* ================================================= */
+
+.experience-heading {
+  position: relative;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 80px;
+  cursor: pointer;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.9)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.12),
+    0 0 36px rgba(255, 255, 255, 0.08);
+}
+
+/* Heading underline */
+.experience-heading::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 0;
+  right: 0;
+  margin: auto;
+
+  width: min(72px, 35%);
+  height: 2px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.85),
+    transparent
+  );
+
+  opacity: 0.85;
+}
+
+/* ================================================= */
+/* 🏃 RUNNER */
+/* ================================================= */
+
+.runner {
+  position: relative;
+  display: inline-block;
+  font-size: 1.8rem;
+  margin: 12px auto 40px;
+  left: -20%;
+  animation: runAcross 5s ease-out forwards;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+@keyframes runAcross {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(140vw);
+    opacity: 0;
+  }
+}
+
+/* ================================================= */
+/* LIST */
+/* ================================================= */
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ================================================= */
+/* CARD */
+/* ================================================= */
+
+.experience-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px 36px;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.04)
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    0 20px 40px rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: transform;
+}
+
+/* Hover lift */
+.experience-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.1),
+    0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Light sweep */
+.experience-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.08)
+  );
+
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.experience-card:hover::before {
+  opacity: 1;
+}
+
+/* ================================================= */
+/* LOGO */
+/* ================================================= */
+
+.experience-logo {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.experience-logo img {
+  max-width: 70%;
+  max-height: 70%;
+  object-fit: contain;
+
+  filter: grayscale(100%) brightness(0.95);
+  opacity: 0.9;
+
+  transition:
+    transform 0.45s ease,
+    opacity 0.45s ease;
+}
+
+.experience-card:hover .experience-logo img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+/* ================================================= */
+/* CONTENT */
+/* ================================================= */
+
+.experience-content {
+  flex: 1;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.experience-card:hover .experience-content {
+  transform: translateY(-2px);
+}
+
+/* Role title */
+.experience-title {
+  position: relative;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 6px;
+}
+
+/* Fading underline */
+.experience-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+
+  width: 48px;
+  height: 1.5px;
+
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0)
+  );
+
+  opacity: 0.85;
+}
+
+/* Company */
+.experience-company {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Description */
+.experience-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ================================================= */
+/* RESPONSIVE */
+/* ================================================= */
+
+@media (max-width: 768px) {
+  .experience-section {
+    padding: 120px 20px;
+  }
+
+  .experience-heading {
+    margin-bottom: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .experience-section {
+    padding: 100px 16px;
+  }
+
+  .experience-heading {
+    font-size: 2rem;
+    margin-bottom: 56px;
+  }
+
+  .experience-card {
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .experience-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .experience-title::after {
+    width: 40px;
+  }
+
+  .experience-desc {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .experience-logo {
+    width: 44px;
+    height: 44px;
+  }
+}
