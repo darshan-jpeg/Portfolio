@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Navbar from "./assets/NavBar.jsx";
+import Navbar from "./assets/Navbar.jsx";
 import About from "./assets/About.jsx";
 import AboutMe from "./assets/AboutMe.jsx";
 import Footer from "./assets/Footer.jsx";
