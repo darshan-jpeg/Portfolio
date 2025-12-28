@@ -2,8 +2,8 @@ import "./Experience.css";
 import ShinyText from "./ShinyText.jsx";
 
 /* ✅ Logo imports (local assets) */
-import OrionLogo from "../assets/logos/orion.png";
-import NicoletteLogo from "../assets/logos/nicolette.png";
+import OrionLogo from "../assets/logos/Orion.png";
+import NicoletteLogo from "../assets/logos/Nicolette.png";
 import DecryptedText from "./DecryptedText.jsx";
 
 function Experience() {
